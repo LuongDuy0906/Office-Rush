@@ -11,7 +11,9 @@ public class SpawnManager : MonoBehaviour
     private float spawnInterval;
     private float defaultY;
     private List<ObjectPooler> eligiblePools;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private float coinSpacing = 0.7f;
+    private float arcHeight = 2f;
+
     void Start()
     {
         playerTransform = FindAnyObjectByType<PlayerSwipe>().transform;
@@ -19,7 +21,6 @@ public class SpawnManager : MonoBehaviour
         defaultY = playerTransform.position.y;
     }
 
-    // Update is called once per frame
     void Update()
     {   
         if(spawnInterval > 0)
@@ -44,7 +45,7 @@ public class SpawnManager : MonoBehaviour
         {
             bool isSpecialLane = lane == specialLane;
 
-            var eligiblePools = objectPoolers.FindAll(pool =>
+            eligiblePools = objectPoolers.FindAll(pool =>
                 !isSpecialLane || pool.Type != PoolType.People);
 
             if (eligiblePools.Count == 0) continue;
@@ -56,9 +57,45 @@ public class SpawnManager : MonoBehaviour
             ObjectPooler selectedPool =
                 eligiblePools[Random.Range(0, eligiblePools.Count)];
 
-            selectedPool.GetPool(spawnPosition);
+            if(selectedPool.Type == PoolType.Coin)
+            {
+                SpawnCoinGroup(spawnPosition, selectedPool);
+            } else
+            {
+                selectedPool.GetPool(spawnPosition);
+            }
 
             spawned++;
         }         
+    }
+
+    private void SpawnCoinGroup(Vector3 center, ObjectPooler pooler)
+    {
+        int count = Random.value < 0.5f ? 3 : 5;
+        int coinGroupType = Random.Range(0, 3);
+        int middle = count / 2;
+
+        Vector3 spawnPosition;
+
+        for(int i = 0; i < count; i++)
+        {
+            float t = (float)(i - middle) / middle;
+            float height = arcHeight * (1f - t * t);
+
+            if(coinGroupType == 1)
+            {
+                spawnPosition = center + Vector3.forward * ((i - middle) * coinSpacing);
+            } else if (coinGroupType == 2)
+            {
+                spawnPosition = center + Vector3.up * (i * coinSpacing);
+            } else
+            {
+                spawnPosition = center
+                    + Vector3.forward * ((i - middle) * coinSpacing)
+                    + Vector3.up * height;
+            }
+
+            pooler.GetPool(spawnPosition);
+        }
     }
 }

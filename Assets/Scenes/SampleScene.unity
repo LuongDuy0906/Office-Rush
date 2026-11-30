@@ -4191,7 +4191,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: c300b9d5b76736a4a93766f47b6a1f41, type: 2}
     - target: {fileID: 8824382933000556193, guid: 2c58991ef460ce04c96c385afaae9ffa, type: 3}
       propertyPath: jumpForce
-      value: 4
+      value: 6.5
       objectReference: {fileID: 0}
     - target: {fileID: 8824382933000556193, guid: 2c58991ef460ce04c96c385afaae9ffa, type: 3}
       propertyPath: laneChangeSpeed
