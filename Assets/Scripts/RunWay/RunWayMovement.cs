@@ -2,16 +2,21 @@ using UnityEngine;
 
 public class RunWayMovement : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 2f;
+    private GameManager gameManager;
+
+    void Awake()
+    {
+        gameManager = FindAnyObjectByType<GameManager>();
+    }
 
     // Update is called once per frame
     void Update()
     {
-        MoveMent();
+        Movement();
     }
 
-    private void MoveMent()
+    private void Movement()
     {
-        transform.position += Vector3.back * moveSpeed * Time.deltaTime;
+        transform.position += Vector3.back * gameManager.GetDistance();
     }
 }

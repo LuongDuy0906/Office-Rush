@@ -1,13 +1,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum PoolType
+{
+    People,
+    Coin,
+    Barreira
+}
+
 public class ObjectPooler : MonoBehaviour
 {
     [SerializeField] private GameObject obstaclePrefab;
     [SerializeField] private float poolSize;
-    
+    [SerializeField] private PoolType poolType;
+
     private Queue<GameObject> avalaibleObstacle= new();
     private Camera mainCamera;
+
+    public PoolType Type => poolType;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

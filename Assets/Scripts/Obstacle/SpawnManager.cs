@@ -10,6 +10,7 @@ public class SpawnManager : MonoBehaviour
     private Transform playerTransform;
     private float spawnInterval;
     private float defaultY;
+    private List<ObjectPooler> eligiblePools;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,21 +35,28 @@ public class SpawnManager : MonoBehaviour
 
     private void SpawnObstacle()
     {
-        int emptyLane = Random.Range(0, 3);
+        int specialLane = Random.Range(0, 3);
         int gap = Random.Range(2, 5);
 
         int spawned = 0;
 
         for(int lane = 0; lane < 3; lane++)
         {
-            if(lane == emptyLane) continue;
-            int randomIndex = Random.Range(0, objectPoolers.Count);
+            bool isSpecialLane = lane == specialLane;
+
+            var eligiblePools = objectPoolers.FindAll(pool =>
+                !isSpecialLane || pool.Type != PoolType.People);
+
+            if (eligiblePools.Count == 0) continue;
 
             float x = (lane - 1) * 1.5f;
-            float z = playerTransform.position.z + spawnAhead + (spawned == 0? 0f : gap);
+            float z = playerTransform.position.z + spawnAhead + spawned * gap;
 
             Vector3 spawnPosition = new Vector3(x, defaultY, z);
-            objectPoolers[randomIndex].GetPool(spawnPosition);
+            ObjectPooler selectedPool =
+                eligiblePools[Random.Range(0, eligiblePools.Count)];
+
+            selectedPool.GetPool(spawnPosition);
 
             spawned++;
         }         
