@@ -530,6 +530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
   obstaclePrefab: {fileID: 2067325035611765373, guid: 4e36ffbc012832648b6cfad801925b8c, type: 3}
   poolSize: 20
+  poolType: 2
 --- !u!4 &200891997 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 46cb99e652c123c428d3f27348fe60a6, type: 3}
@@ -974,6 +975,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
   obstaclePrefab: {fileID: 3910000268617322012, guid: 3a0ba378ff755eb42b186bbd74185380, type: 3}
   poolSize: 20
+  poolType: 0
 --- !u!1 &347193703
 GameObject:
   m_ObjectHideFlags: 0
@@ -1672,6 +1674,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
   obstaclePrefab: {fileID: 1638326215758695563, guid: 0a6becf053228b047b700ae9e6f353ef, type: 3}
   poolSize: 20
+  poolType: 1
 --- !u!1 &699486818
 GameObject:
   m_ObjectHideFlags: 0
@@ -1951,6 +1954,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
   obstaclePrefab: {fileID: 1111912064714623553, guid: c85dee70ee0759a4ab9a98a0378eb83f, type: 3}
   poolSize: 20
+  poolType: 0
 --- !u!1 &791225347
 GameObject:
   m_ObjectHideFlags: 0
@@ -2272,7 +2276,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50d3b379b0f925d4bbad3e40afb95fca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunWayMovement
-  moveSpeed: 5
 --- !u!114 &940113220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3583,6 +3586,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
   obstaclePrefab: {fileID: 2047579808958547068, guid: ff62c44f48dfe454cb290420dc22464f, type: 3}
   poolSize: 20
+  poolType: 0
 --- !u!1 &1705564038
 GameObject:
   m_ObjectHideFlags: 0
