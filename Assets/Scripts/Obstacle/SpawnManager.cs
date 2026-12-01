@@ -5,7 +5,7 @@ public class SpawnManager : MonoBehaviour
 {
     [SerializeField] private List<ObjectPooler> objectPoolers;
     [SerializeField] private float spawnAhead = 5f;
-    [SerializeField] private float defaultSpawnInterval = 1f;
+    [SerializeField] private float defaultSpawnInterval = 2f;
 
     private Transform playerTransform;
     private float spawnInterval;
@@ -13,12 +13,14 @@ public class SpawnManager : MonoBehaviour
     private List<ObjectPooler> eligiblePools;
     private float coinSpacing = 0.7f;
     private float arcHeight = 2f;
+    private GameManager gameManager;
 
     void Start()
     {
         playerTransform = FindAnyObjectByType<PlayerSwipe>().transform;
         spawnInterval = 0;
         defaultY = playerTransform.position.y;
+        gameManager = FindAnyObjectByType<GameManager>();
     }
 
     void Update()
@@ -30,7 +32,7 @@ public class SpawnManager : MonoBehaviour
         else
         {
             SpawnObstacle();    
-            spawnInterval = defaultSpawnInterval;        
+            spawnInterval = defaultSpawnInterval * gameManager.InitialSpeed / gameManager.CurrentSpeed;        
         }
     }
 
