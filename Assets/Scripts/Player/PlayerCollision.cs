@@ -8,6 +8,7 @@ public class PlayerCollision : MonoBehaviour
     private PlayerSwipe playerSwipe;
     private Rigidbody body;
     private GameManager gameManager;
+    private AudioManager audioManager;
     private ObjectPooler pooler;
 
     private void Awake()
@@ -15,6 +16,7 @@ public class PlayerCollision : MonoBehaviour
         playerSwipe = GetComponent<PlayerSwipe>();
         body = GetComponent<Rigidbody>();
         gameManager = FindAnyObjectByType<GameManager>();
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
 
     private void OnCollisionEnter(Collision collision) => UpdateGroundContact(collision);
@@ -31,6 +33,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if(collider.TryGetComponent<CoinSpin>(out var coin))
         {
+            audioManager.PlayEarnedCoinSfx();
             gameManager.UpdateCoin(1);
             pooler = coin.GetComponentInParent<ObjectPooler>();
             pooler.RestorePool(coin.gameObject);
@@ -52,7 +55,7 @@ public class PlayerCollision : MonoBehaviour
             }
         }
 
-        if (groundContacts.Remove(collision.collider))
+        if (groundContacts.Remove(collision.collider)) 
             playerSwipe.SetGrounded(groundContacts.Count > 0);
     }
 }

@@ -5,13 +5,11 @@ using UnityEngine.InputSystem;
 public class PlayerSwipe : MonoBehaviour
 {
     private const float LaneWidth = 1.5f;
-    private const float DirectionDominance = 1.2f;
     private static readonly int IsJumpParameter = Animator.StringToHash("isJump");
 
     [SerializeField] private float laneChangeSpeed = 6f;
     [SerializeField] private float jumpForce = 6f;
     [SerializeField, Range(0.01f, 0.2f)] private float swipeThresholdRatio = 0.06f;
-    [SerializeField, Min(0.01f)] private float jumpBufferTime = 0.15f;
 
     private Rigidbody body;
     private Animator animator;
@@ -22,7 +20,8 @@ public class PlayerSwipe : MonoBehaviour
     private bool gestureHandled;
     private bool isGround;
     private bool isJumping;
-    private float jumpRequestedUntil = float.NegativeInfinity;
+    private bool jumpRequested;
+    private AudioManager audioManager;
 
     private void Awake()
     {
@@ -36,6 +35,7 @@ public class PlayerSwipe : MonoBehaviour
 
         pressAction.started += OnPress;
         pressAction.canceled += OnRelease;
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
 
     private void OnEnable() => pressAction.Enable();
@@ -44,7 +44,7 @@ public class PlayerSwipe : MonoBehaviour
     {
         activePointer = null;
         gestureHandled = true;
-        jumpRequestedUntil = float.NegativeInfinity;
+        jumpRequested = false;
         pressAction.Disable();
     }
 
@@ -82,23 +82,8 @@ public class PlayerSwipe : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector3 velocity = body.linearVelocity;
-        float targetX = targetLane * LaneWidth;
-        float distanceX = targetX - body.position.x;
-
-        velocity.x = Mathf.Clamp(
-            distanceX / Time.fixedDeltaTime,
-            -laneChangeSpeed,
-            laneChangeSpeed);
-
-        body.linearVelocity = velocity;
-
-        if (!isGround || Time.time > jumpRequestedUntil) return;
-
-        jumpRequestedUntil = float.NegativeInfinity;
-        isGround = false;
-        isJumping = true;
-        body.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        MoveToTargetLane();
+        TryPerformJump();
     }
 
     private void TryHandleSwipe(Vector2 delta)
@@ -109,23 +94,59 @@ public class PlayerSwipe : MonoBehaviour
 
         if (Mathf.Max(horizontal, vertical) < threshold) return;
 
-        if (horizontal >= vertical * DirectionDominance)
-        {
-            targetLane = Mathf.Clamp(targetLane + (int)Mathf.Sign(delta.x), -1, 1);
-            gestureHandled = true;
-        }
-        else if (vertical >= horizontal * DirectionDominance)
-        {
-            if (delta.y > 0f)
-                jumpRequestedUntil = Time.time + jumpBufferTime;
+        if (horizontal >= vertical)
+            HandleLaneSwipe(delta.x);
+        else if (delta.y > 0f)
+            HandleJumpSwipe();
 
-            gestureHandled = true;
-        }
+        gestureHandled = true;
+    }
+
+    private void HandleLaneSwipe(float swipeX)
+    {
+        targetLane = Mathf.Clamp(targetLane + (int)Mathf.Sign(swipeX), -1, 1);
+    }
+
+    private void MoveToTargetLane()
+    {
+        Vector3 velocity = body.linearVelocity;
+        float targetX = targetLane * LaneWidth;
+        float distanceX = targetX - body.position.x;
+
+        velocity.x = Mathf.Clamp(
+            distanceX / Time.fixedDeltaTime,
+            -laneChangeSpeed,
+            laneChangeSpeed);
+
+        body.linearVelocity = velocity;
+    }
+
+    private void HandleJumpSwipe()
+    {
+        if (isGround) jumpRequested = true;
+    }
+
+    private void TryPerformJump()
+    {
+        if (!jumpRequested) return;
+
+        jumpRequested = false;
+        if (!isGround) return;
+
+        isGround = false;
+        isJumping = true;
+        body.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        audioManager.PlayJumpSfx();
+        audioManager.PlayRunSfx(isJumping);
     }
 
     public void SetGrounded(bool grounded)
     {
         isGround = grounded;
-        if (grounded) isJumping = false;
+        if (grounded)
+        {
+            isJumping = false;
+            audioManager.PlayRunSfx(isJumping);
+        }
     }
 }
