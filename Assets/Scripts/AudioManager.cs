@@ -1,25 +1,35 @@
+using System;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
-    [SerializeField] private AudioSource runSfxSource;
     [SerializeField] private AudioClip jumpSfx;
     [SerializeField] private AudioClip earnedCoinSfx;
+    [SerializeField] private AudioClip moveSfx;
+
+    void OnEnable()
+    {
+        PlayerCollision.GameOver += HandleGameOver;
+    }
+
+    void OnDisable()
+    {
+        PlayerCollision.GameOver -= HandleGameOver;
+    }
 
     void Start()
     {
         PlayBackgroundMusic();
-        runSfxSource.Play();
     }
 
-    private void PlayBackgroundMusic()
+    public void PlayBackgroundMusic()
     {
         musicSource.Play();
     }
 
-    private void PlaySfx(AudioClip clip, bool isLoop) 
+    private void PlaySfx(AudioClip clip, bool isLoop)
     {
         sfxSource.clip = clip;
         sfxSource.loop = isLoop;
@@ -28,14 +38,15 @@ public class AudioManager : MonoBehaviour
 
     public void PlayJumpSfx() => PlaySfx(jumpSfx, false);
     public void PlayEarnedCoinSfx() => PlaySfx(earnedCoinSfx, false);
-    public void PlayRunSfx(bool isJump) 
+    public void PlayMoveSfx() => PlaySfx(moveSfx, false);
+
+    public void PauseBackgroundMusic()
     {
-        if(isJump)
-        {
-            runSfxSource.Pause();
-        } else
-        {
-            runSfxSource.UnPause();
-        }
+        musicSource.Pause();
+    }
+
+    private void HandleGameOver()
+    {
+        PauseBackgroundMusic();
     }
 }

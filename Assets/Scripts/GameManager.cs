@@ -8,15 +8,30 @@ public class GameManager : MonoBehaviour
     private float initialSpeed;
     public float CurrentSpeed => runWaySpeed;
     public float InitialSpeed => initialSpeed;
+    private bool isGameOver;
+    public bool IsGameOver => isGameOver;
+    private AudioManager audioManager;
 
-    void Start()
+    void Awake()
     {
+        audioManager = FindAnyObjectByType<AudioManager>();
         initialSpeed = runWaySpeed;
+        isGameOver = false;
+    }
+
+    void OnEnable()
+    {
+        PlayerCollision.GameOver += HandleGameOver;
+    }
+
+    void OnDisable()
+    {
+        PlayerCollision.GameOver -= HandleGameOver;
     }
 
     void Update()
     {
-        //UpdateSpeed();
+        UpdateSpeed();
     }
 
     public void UpdateCoin(int earned)
@@ -26,7 +41,7 @@ public class GameManager : MonoBehaviour
     }
 
     public float GetDistance()
-    {   
+    {
         float step = runWaySpeed * Time.deltaTime;
         distanceTraveled += step;
         Debug.Log(distanceTraveled);
@@ -39,5 +54,21 @@ public class GameManager : MonoBehaviour
         float targetSpeed = Mathf.Min(24f, 6f + stage * 0.5f);
         runWaySpeed = Mathf.MoveTowards(
             runWaySpeed, targetSpeed, 1f * Time.deltaTime);
+    }
+
+    public void GameOver()
+    {
+        SetTimeScale(0);
+        isGameOver = true;
+    }
+
+    private void SetTimeScale(int timeScale)
+    {
+        Time.timeScale = timeScale;
+    }
+
+    private void HandleGameOver()
+    {
+        GameOver();
     }
 }

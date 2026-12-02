@@ -22,6 +22,7 @@ public class PlayerSwipe : MonoBehaviour
     private bool isJumping;
     private bool jumpRequested;
     private AudioManager audioManager;
+    private GameManager gameManager;
 
     private void Awake()
     {
@@ -36,6 +37,7 @@ public class PlayerSwipe : MonoBehaviour
         pressAction.started += OnPress;
         pressAction.canceled += OnRelease;
         audioManager = FindAnyObjectByType<AudioManager>();
+        gameManager = FindAnyObjectByType<GameManager>();
     }
 
     private void OnEnable() => pressAction.Enable();
@@ -82,6 +84,7 @@ public class PlayerSwipe : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (gameManager.IsGameOver) return;
         MoveToTargetLane();
         TryPerformJump();
     }
@@ -104,6 +107,7 @@ public class PlayerSwipe : MonoBehaviour
 
     private void HandleLaneSwipe(float swipeX)
     {
+        audioManager.PlayMoveSfx();
         targetLane = Mathf.Clamp(targetLane + (int)Mathf.Sign(swipeX), -1, 1);
     }
 
@@ -137,7 +141,6 @@ public class PlayerSwipe : MonoBehaviour
         isJumping = true;
         body.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         audioManager.PlayJumpSfx();
-        audioManager.PlayRunSfx(isJumping);
     }
 
     public void SetGrounded(bool grounded)
@@ -146,7 +149,6 @@ public class PlayerSwipe : MonoBehaviour
         if (grounded)
         {
             isJumping = false;
-            audioManager.PlayRunSfx(isJumping);
         }
     }
 }

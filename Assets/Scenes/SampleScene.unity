@@ -1504,9 +1504,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 452217252}
   sfxSource: {fileID: 452217255}
-  runSfxSource: {fileID: 452217256}
   jumpSfx: {fileID: 8300000, guid: 4e9191b4510103043a158d6b7e24864f, type: 3}
   earnedCoinSfx: {fileID: 8300000, guid: aa7340d95808ab747824c5b8a64fea73, type: 3}
+  moveSfx: {fileID: 8300000, guid: 040c73538885ba14fa52d2078c84e286, type: 3}
 --- !u!82 &452217255
 AudioSource:
   m_ObjectHideFlags: 0

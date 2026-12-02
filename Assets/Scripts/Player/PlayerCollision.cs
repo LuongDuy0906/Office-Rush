@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerSwipe))]
 public class PlayerCollision : MonoBehaviour
 {
+    public static event Action GameOver;
     private readonly HashSet<Collider> groundContacts = new HashSet<Collider>();
     private PlayerSwipe playerSwipe;
     private Rigidbody body;
@@ -19,7 +21,15 @@ public class PlayerCollision : MonoBehaviour
         audioManager = FindAnyObjectByType<AudioManager>();
     }
 
-    private void OnCollisionEnter(Collision collision) => UpdateGroundContact(collision);
+    private void OnCollisionEnter(Collision collision)
+    {
+        UpdateGroundContact(collision);
+
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            GameOver?.Invoke();
+        }
+    }
 
     private void OnCollisionStay(Collision collision) => UpdateGroundContact(collision);
 
@@ -31,18 +41,18 @@ public class PlayerCollision : MonoBehaviour
 
     void OnTriggerEnter(Collider collider)
     {
-        if(collider.TryGetComponent<CoinSpin>(out var coin))
+        if (collider.TryGetComponent<CoinSpin>(out var coin))
         {
             audioManager.PlayEarnedCoinSfx();
             gameManager.UpdateCoin(1);
             pooler = coin.GetComponentInParent<ObjectPooler>();
             pooler.RestorePool(coin.gameObject);
-        }   
+        }
     }
 
     private void UpdateGroundContact(Collision collision)
     {
-        if(!collision.gameObject.CompareTag("Ground")) return;
+        if (!collision.gameObject.CompareTag("Ground")) return;
         if (body.linearVelocity.y <= 0.1f)
         {
             for (int i = 0; i < collision.contactCount; i++)
@@ -55,7 +65,7 @@ public class PlayerCollision : MonoBehaviour
             }
         }
 
-        if (groundContacts.Remove(collision.collider)) 
+        if (groundContacts.Remove(collision.collider))
             playerSwipe.SetGrounded(groundContacts.Count > 0);
     }
 }
