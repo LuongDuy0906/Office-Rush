@@ -12,6 +12,7 @@ public class PlayerCollision : MonoBehaviour
     private GameManager gameManager;
     private AudioManager audioManager;
     private ObjectPooler pooler;
+    private Animator animator;
 
     private void Awake()
     {
@@ -19,6 +20,7 @@ public class PlayerCollision : MonoBehaviour
         body = GetComponent<Rigidbody>();
         gameManager = FindAnyObjectByType<GameManager>();
         audioManager = FindAnyObjectByType<AudioManager>();
+        animator = GetComponentInChildren<Animator>();
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -27,6 +29,8 @@ public class PlayerCollision : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Obstacle"))
         {
+            animator.SetBool("isContact", true);
+            audioManager.PlayGameOverSfx();
             GameOver?.Invoke();
         }
     }

@@ -8,16 +8,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip jumpSfx;
     [SerializeField] private AudioClip earnedCoinSfx;
     [SerializeField] private AudioClip moveSfx;
-
-    void OnEnable()
-    {
-        PlayerCollision.GameOver += HandleGameOver;
-    }
-
-    void OnDisable()
-    {
-        PlayerCollision.GameOver -= HandleGameOver;
-    }
+    [SerializeField] private AudioClip gameOverSfx;
 
     void Start()
     {
@@ -39,14 +30,5 @@ public class AudioManager : MonoBehaviour
     public void PlayJumpSfx() => PlaySfx(jumpSfx, false);
     public void PlayEarnedCoinSfx() => PlaySfx(earnedCoinSfx, false);
     public void PlayMoveSfx() => PlaySfx(moveSfx, false);
-
-    public void PauseBackgroundMusic()
-    {
-        musicSource.Pause();
-    }
-
-    private void HandleGameOver()
-    {
-        PauseBackgroundMusic();
-    }
+    public void PlayGameOverSfx() => PlaySfx(gameOverSfx, false);
 }
