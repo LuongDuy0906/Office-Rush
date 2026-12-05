@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b534c8e6eb49c5649a2b7900748fae3d
+guid: 49d8235263a81394e803c5604cf9c7bf
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -7,23 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Doors
-    second: {fileID: 2100000, guid: 510d6590a9d699e418d940464d1e8800, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Overhang
-    second: {fileID: 2100000, guid: bbe64c523402a8f44bb38d80e1a0f627, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: base
-    second: {fileID: 2100000, guid: f6542aa572690104a9c23c3131fdd2c5, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: window
-    second: {fileID: 2100000, guid: 946b72182fc63fe49894d44f666386b6, type: 2}
+      name: tripo_material_244f9160-0b69-4a74-84b8-8a4a599d2e82
+    second: {fileID: 2100000, guid: 1da762f199ed0dc41a8d12b70cdb5208, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

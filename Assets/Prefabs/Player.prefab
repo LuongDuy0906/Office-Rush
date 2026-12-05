@@ -172,8 +172,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3057209, y: 0.892949, z: 1}
-  m_Center: {x: -0.0022120676, y: 0.45331153, z: 0}
+  m_Size: {x: 0.3057209, y: 0.892949, z: 0.9537674}
+  m_Center: {x: -0.0022120676, y: 0.45331153, z: -0.0062238774}
 --- !u!1001 &5794272622067708001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -224,18 +224,44 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 928771db0753e9f46877de0bda0a8bbd, type: 3}
       propertyPath: m_Name
-      value: tripo_convert_f61dd415-e0d4-4098-a020-ab8ed38d8bf7
+      value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 928771db0753e9f46877de0bda0a8bbd, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: cbe944c9550258c4e9e4f3cc172ec858, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 928771db0753e9f46877de0bda0a8bbd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 702330634218210084}
   m_SourcePrefab: {fileID: 100100000, guid: 928771db0753e9f46877de0bda0a8bbd, type: 3}
 --- !u!4 &6333148756764039050 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 928771db0753e9f46877de0bda0a8bbd, type: 3}
   m_PrefabInstance: {fileID: 5794272622067708001}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6676601368260693296 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 928771db0753e9f46877de0bda0a8bbd, type: 3}
+  m_PrefabInstance: {fileID: 5794272622067708001}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &702330634218210084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6676601368260693296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb71249fab8e2f48ad7256d2f9c7229, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RiderWatch
+  minInterval: 8
+  maxInterval: 14
 --- !u!1001 &8055863728065571415
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -283,6 +309,18 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: d563ac79fa5a95d4f800a6ae1226be5c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6748287935452084066, guid: d563ac79fa5a95d4f800a6ae1226be5c, type: 3}
+      propertyPath: m_Name
+      value: Motorbike
+      objectReference: {fileID: 0}
+    - target: {fileID: -6450133965279592807, guid: d563ac79fa5a95d4f800a6ae1226be5c, type: 3}
+      propertyPath: m_Name
+      value: front_wheel
+      objectReference: {fileID: 0}
+    - target: {fileID: -4829066695381336369, guid: d563ac79fa5a95d4f800a6ae1226be5c, type: 3}
+      propertyPath: m_Name
+      value: back_wheel
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d563ac79fa5a95d4f800a6ae1226be5c, type: 3}
       propertyPath: m_Name
