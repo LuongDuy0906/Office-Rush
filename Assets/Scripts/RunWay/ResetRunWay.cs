@@ -4,9 +4,9 @@ using UnityEngine;
 public class ResetRunWay : MonoBehaviour
 {
     [SerializeField] private List<GameObject> runWays;
-    [SerializeField] private float resetOffset = 15f;
+    [SerializeField] private float resetOffset = 10f;
     private Camera mainCamera;
-    private float runwayLength = 27.5f;
+    private float runwayLength = 33f;
 
     void Start()
     {
