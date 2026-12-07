@@ -52,7 +52,7 @@ public class SpawnManager : MonoBehaviour
 
             if (eligiblePools.Count == 0) continue;
 
-            float x = (lane - 1) * 1.5f;
+            float x = (lane - 1) * 3.4f;
             float z = playerTransform.position.z + spawnAhead + spawned * gap;
 
             Vector3 spawnPosition = new Vector3(x, defaultY, z);

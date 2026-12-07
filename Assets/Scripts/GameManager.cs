@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public static event Action<float> DistanceChanged;
+
     private float runWaySpeed = 6f;
     private int coinEarned = 0;
     private float distanceTraveled = 0;
@@ -37,14 +40,13 @@ public class GameManager : MonoBehaviour
     public void UpdateCoin(int earned)
     {
         coinEarned += earned;
-        Debug.Log(coinEarned);
     }
 
     public float GetDistance()
     {
         float step = runWaySpeed * Time.deltaTime;
         distanceTraveled += step;
-        Debug.Log(distanceTraveled);
+        DistanceChanged?.Invoke(distanceTraveled);
         return step;
     }
 

@@ -2,15 +2,26 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
+    private GamePlayUI gamePlayUI;
+
+    void OnEnable()
+    {
+        GameManager.DistanceChanged += HandleDistanceChanged;
+    }
+
+    void OnDisable()
+    {
+        GameManager.DistanceChanged -= HandleDistanceChanged;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        gamePlayUI = GetComponentInChildren<GamePlayUI>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void HandleDistanceChanged(float distance)
     {
-        
+        gamePlayUI.ChangeDistanceText(distance);
     }
 }

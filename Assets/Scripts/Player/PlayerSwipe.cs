@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerSwipe : MonoBehaviour
 {
-    private const float LaneWidth = 1.5f;
+    private const float LaneWidth = 3.4f;
     private static readonly int IsJumpParameter = Animator.StringToHash("isJump");
 
     [SerializeField] private float laneChangeSpeed = 6f;
@@ -77,9 +77,6 @@ public class PlayerSwipe : MonoBehaviour
     {
         if (activePointer != null && !gestureHandled)
             TryHandleSwipe(activePointer.position.ReadValue() - startPosition);
-
-        if (animator != null)
-            animator.SetBool(IsJumpParameter, isJumping);
     }
 
     private void FixedUpdate()
