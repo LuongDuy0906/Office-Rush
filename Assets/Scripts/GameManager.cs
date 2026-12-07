@@ -4,6 +4,8 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public static event Action<float> DistanceChanged;
+    public static event Action<int> CoinChanged;
+    public static event Action SpeedUpdated;
 
     private float runWaySpeed = 6f;
     private int coinEarned = 0;
@@ -13,12 +15,12 @@ public class GameManager : MonoBehaviour
     public float InitialSpeed => initialSpeed;
     private bool isGameOver;
     public bool IsGameOver => isGameOver;
-    private AudioManager audioManager;
+    private float lastSpeedUpdated;
 
     void Awake()
     {
-        audioManager = FindAnyObjectByType<AudioManager>();
         initialSpeed = runWaySpeed;
+        lastSpeedUpdated = runWaySpeed;
         isGameOver = false;
     }
 
@@ -40,7 +42,8 @@ public class GameManager : MonoBehaviour
     public void UpdateCoin(int earned)
     {
         coinEarned += earned;
-    }
+        CoinChanged?.Invoke(coinEarned);
+    }   
 
     public float GetDistance()
     {
@@ -56,6 +59,11 @@ public class GameManager : MonoBehaviour
         float targetSpeed = Mathf.Min(24f, 6f + stage * 0.5f);
         runWaySpeed = Mathf.MoveTowards(
             runWaySpeed, targetSpeed, 1f * Time.deltaTime);
+        if(targetSpeed > lastSpeedUpdated)
+        {
+            lastSpeedUpdated = targetSpeed;
+            SpeedUpdated?.Invoke();
+        }
     }
 
     public void GameOver()

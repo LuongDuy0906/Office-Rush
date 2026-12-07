@@ -8,6 +8,11 @@ public class GamePlayUI : MonoBehaviour
     
     public void ChangeDistanceText(float distance)
     {
-        distanceText.text = $"{Mathf.FloorToInt(distance)} m";
+        distanceText.text = $"{Mathf.FloorToInt(distance)}";
+    }
+
+    public void ChangeCoinText(int coin)
+    {
+        coinText.text = coin.ToString();
     }
 }

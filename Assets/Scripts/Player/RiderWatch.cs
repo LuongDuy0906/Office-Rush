@@ -7,9 +7,6 @@ public class RiderWatch : MonoBehaviour
     private static readonly int CheckWatch = Animator.StringToHash("CheckWatch");
     private static readonly int IsJump = Animator.StringToHash("isJump");
 
-    [SerializeField] private float minInterval = 1f;
-    [SerializeField] private float maxInterval = 2f;
-
     private Animator riderAnimator;
     private GameManager gameManager;
 
@@ -19,15 +16,20 @@ public class RiderWatch : MonoBehaviour
         gameManager = FindAnyObjectByType<GameManager>();
     }
 
-    private IEnumerator Start()
+    void OnEnable()
     {
-        while (true)
-        {
-            yield return new WaitForSeconds(Random.Range(minInterval, Mathf.Max(minInterval, maxInterval)));
+        GameManager.SpeedUpdated += HandleSpeedUpdated;    
+    }
 
-            if (gameManager != null && gameManager.IsGameOver) yield break;
-            if (!riderAnimator.GetBool(IsJump))
-                riderAnimator.SetTrigger(CheckWatch);
-        }
+    void OnDisable()
+    {
+        GameManager.SpeedUpdated -= HandleSpeedUpdated;
+    }
+
+    private void HandleSpeedUpdated()
+    {
+        if (gameManager != null && gameManager.IsGameOver) return;
+        if (!riderAnimator.GetBool(IsJump))
+            riderAnimator.SetTrigger(CheckWatch);
     }
 }

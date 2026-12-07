@@ -4,24 +4,30 @@ public class UIManager : MonoBehaviour
 {
     private GamePlayUI gamePlayUI;
 
+    void Awake()
+    {
+        gamePlayUI = GetComponentInChildren<GamePlayUI>();
+    }
+
     void OnEnable()
     {
         GameManager.DistanceChanged += HandleDistanceChanged;
+        GameManager.CoinChanged += HandleCoinChanged;
     }
 
     void OnDisable()
     {
         GameManager.DistanceChanged -= HandleDistanceChanged;
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        gamePlayUI = GetComponentInChildren<GamePlayUI>();
+        GameManager.CoinChanged -= HandleCoinChanged;
     }
 
     private void HandleDistanceChanged(float distance)
     {
         gamePlayUI.ChangeDistanceText(distance);
+    }
+
+    private void HandleCoinChanged(int coin)
+    {
+        gamePlayUI.ChangeCoinText(coin);
     }
 }
