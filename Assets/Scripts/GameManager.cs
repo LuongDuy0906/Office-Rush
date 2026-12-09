@@ -1,6 +1,13 @@
 using System;
 using UnityEngine;
 
+public enum GameState
+{
+    Play,
+    Pause,
+    GameOver
+}
+
 public class GameManager : MonoBehaviour
 {
     public static event Action<float> DistanceChanged;
@@ -16,6 +23,7 @@ public class GameManager : MonoBehaviour
     private bool isGameOver;
     public bool IsGameOver => isGameOver;
     private float lastSpeedUpdated;
+    private GameState currentGameState = GameState.Play;
 
     void Awake()
     {
@@ -27,11 +35,13 @@ public class GameManager : MonoBehaviour
     void OnEnable()
     {
         PlayerCollision.GameOver += HandleGameOver;
+        GamePlayUI.PauseGame += HandlePauseGame;
     }
 
     void OnDisable()
     {
         PlayerCollision.GameOver -= HandleGameOver;
+        GamePlayUI.PauseGame -= HandlePauseGame;
     }
 
     void Update()
@@ -43,7 +53,7 @@ public class GameManager : MonoBehaviour
     {
         coinEarned += earned;
         CoinChanged?.Invoke(coinEarned);
-    }   
+    }
 
     public float GetDistance()
     {
@@ -55,11 +65,12 @@ public class GameManager : MonoBehaviour
 
     public void UpdateSpeed()
     {
+        if (currentGameState != GameState.Play) return;
         int stage = Mathf.FloorToInt(distanceTraveled / 100f);
         float targetSpeed = Mathf.Min(24f, 6f + stage * 0.5f);
         runWaySpeed = Mathf.MoveTowards(
             runWaySpeed, targetSpeed, 1f * Time.deltaTime);
-        if(targetSpeed > lastSpeedUpdated)
+        if (targetSpeed > lastSpeedUpdated)
         {
             lastSpeedUpdated = targetSpeed;
             SpeedUpdated?.Invoke();
@@ -70,6 +81,20 @@ public class GameManager : MonoBehaviour
     {
         SetTimeScale(0);
         isGameOver = true;
+    }
+
+    private void HandlePauseGame()
+    {
+        if (currentGameState == GameState.Pause)
+        {
+            currentGameState = GameState.Play;
+            SetTimeScale(1);
+        }
+        else
+        {
+            currentGameState = GameState.Pause;
+            SetTimeScale(0);
+        }
     }
 
     private void SetTimeScale(int timeScale)

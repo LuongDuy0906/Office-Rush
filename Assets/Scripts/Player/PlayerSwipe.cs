@@ -5,14 +5,13 @@ using UnityEngine.InputSystem;
 public class PlayerSwipe : MonoBehaviour
 {
     private const float LaneWidth = 3.4f;
-    private static readonly int IsJumpParameter = Animator.StringToHash("isJump");
 
     [SerializeField] private float laneChangeSpeed = 6f;
     [SerializeField] private float jumpForce = 6f;
     [SerializeField, Range(0.01f, 0.2f)] private float swipeThresholdRatio = 0.06f;
+    [SerializeField] private GameObject visualPivot;
 
     private Rigidbody body;
-    private Animator animator;
     private InputAction pressAction;
     private Pointer activePointer;
     private Vector2 startPosition;
@@ -23,11 +22,11 @@ public class PlayerSwipe : MonoBehaviour
     private bool jumpRequested;
     private AudioManager audioManager;
     private GameManager gameManager;
+    private Quaternion initialRotation;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
-        animator = GetComponentInChildren<Animator>();
         targetLane = Mathf.Clamp(Mathf.RoundToInt(body.position.x / LaneWidth), -1, 1);
 
         pressAction = new InputAction(
@@ -38,6 +37,7 @@ public class PlayerSwipe : MonoBehaviour
         pressAction.canceled += OnRelease;
         audioManager = FindAnyObjectByType<AudioManager>();
         gameManager = FindAnyObjectByType<GameManager>();
+        initialRotation = visualPivot.transform.localRotation;
     }
 
     private void OnEnable() => pressAction.Enable();
@@ -137,6 +137,7 @@ public class PlayerSwipe : MonoBehaviour
         isGround = false;
         isJumping = true;
         body.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        visualPivot.transform.localRotation = Quaternion.Euler(-22, 0, 0);
         audioManager.PlayJumpSfx();
     }
 
@@ -146,6 +147,7 @@ public class PlayerSwipe : MonoBehaviour
         if (grounded)
         {
             isJumping = false;
+            visualPivot.transform.localRotation = initialRotation;
         }
     }
 }
