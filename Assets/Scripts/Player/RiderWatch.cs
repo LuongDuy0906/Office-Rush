@@ -28,8 +28,7 @@ public class RiderWatch : MonoBehaviour
 
     private void HandleSpeedUpdated()
     {
-        if (gameManager != null && gameManager.IsGameOver) return;
-        if (!riderAnimator.GetBool(IsJump))
-            riderAnimator.SetTrigger(CheckWatch);
+        if (gameManager != null && gameManager.CurrentGameState != GameState.Play) return;
+        riderAnimator.SetTrigger(CheckWatch);
     }
 }

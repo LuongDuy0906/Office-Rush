@@ -20,28 +20,29 @@ public class GameManager : MonoBehaviour
     private float initialSpeed;
     public float CurrentSpeed => runWaySpeed;
     public float InitialSpeed => initialSpeed;
-    private bool isGameOver;
-    public bool IsGameOver => isGameOver;
     private float lastSpeedUpdated;
     private GameState currentGameState = GameState.Play;
+
+    public GameState CurrentGameState => currentGameState;
 
     void Awake()
     {
         initialSpeed = runWaySpeed;
         lastSpeedUpdated = runWaySpeed;
-        isGameOver = false;
     }
 
     void OnEnable()
     {
         PlayerCollision.GameOver += HandleGameOver;
-        GamePlayUI.PauseGame += HandlePauseGame;
+        GamePlayUI.PauseGame += HandlePauseGameAndResumeGame;
+        PausePanelUI.ResumeGame += HandlePauseGameAndResumeGame;
     }
 
     void OnDisable()
     {
         PlayerCollision.GameOver -= HandleGameOver;
-        GamePlayUI.PauseGame -= HandlePauseGame;
+        GamePlayUI.PauseGame -= HandlePauseGameAndResumeGame;
+        PausePanelUI.ResumeGame -= HandlePauseGameAndResumeGame;
     }
 
     void Update()
@@ -80,10 +81,15 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         SetTimeScale(0);
-        isGameOver = true;
+        currentGameState = GameState.GameOver;
     }
 
-    private void HandlePauseGame()
+    private void HandlePauseGameAndResumeGame()
+    {
+        IsGamePause();
+    }
+
+    private void IsGamePause()
     {
         if (currentGameState == GameState.Pause)
         {

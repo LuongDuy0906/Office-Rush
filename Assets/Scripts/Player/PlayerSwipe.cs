@@ -18,7 +18,6 @@ public class PlayerSwipe : MonoBehaviour
     private int targetLane;
     private bool gestureHandled;
     private bool isGround;
-    private bool isJumping;
     private bool jumpRequested;
     private AudioManager audioManager;
     private GameManager gameManager;
@@ -75,13 +74,14 @@ public class PlayerSwipe : MonoBehaviour
 
     private void Update()
     {
+        if(gameManager.CurrentGameState != GameState.Play) return;
         if (activePointer != null && !gestureHandled)
             TryHandleSwipe(activePointer.position.ReadValue() - startPosition);
     }
 
     private void FixedUpdate()
     {
-        if (gameManager.IsGameOver) return;
+        if (gameManager.CurrentGameState != GameState.Play) return;
         MoveToTargetLane();
         TryPerformJump();
     }
@@ -135,7 +135,6 @@ public class PlayerSwipe : MonoBehaviour
         if (!isGround) return;
 
         isGround = false;
-        isJumping = true;
         body.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         visualPivot.transform.localRotation = Quaternion.Euler(-22, 0, 0);
         audioManager.PlayJumpSfx();
@@ -146,7 +145,6 @@ public class PlayerSwipe : MonoBehaviour
         isGround = grounded;
         if (grounded)
         {
-            isJumping = false;
             visualPivot.transform.localRotation = initialRotation;
         }
     }
