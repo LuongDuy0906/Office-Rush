@@ -66,7 +66,7 @@ public class PlayerSwipe : MonoBehaviour
     {
         if (activePointer == null || context.control.device != activePointer) return;
 
-        if (!gestureHandled)
+        if (!gestureHandled && gameManager.CurrentGameState != GameState.Play)
             TryHandleSwipe(activePointer.position.ReadValue() - startPosition);
 
         activePointer = null;

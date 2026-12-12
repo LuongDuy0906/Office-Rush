@@ -91,6 +91,8 @@ public class GameManager : MonoBehaviour
 
     private void IsGamePause()
     {
+        if (currentGameState == GameState.GameOver) return;
+
         if (currentGameState == GameState.Pause)
         {
             currentGameState = GameState.Play;
