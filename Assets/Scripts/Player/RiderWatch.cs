@@ -5,7 +5,6 @@ using UnityEngine;
 public class RiderWatch : MonoBehaviour
 {
     private static readonly int CheckWatch = Animator.StringToHash("CheckWatch");
-    private static readonly int IsJump = Animator.StringToHash("isJump");
 
     private Animator riderAnimator;
     private GameManager gameManager;
