@@ -5,6 +5,7 @@ using UnityEngine;
 public class CameraTransform : MonoBehaviour
 {
     [SerializeField] private List<Transform> cameraPosition;
+    [SerializeField] private float speed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,7 +16,7 @@ public class CameraTransform : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //StartCoroutine(CameraTransformAfter3Second());
+        CameraMovement();
     }
 
     private IEnumerator CameraTransformAfter3Second()
@@ -29,5 +30,10 @@ public class CameraTransform : MonoBehaviour
                 yield return new WaitForSecondsRealtime(3f);
             }
         }
+    }
+
+    private void CameraMovement()
+    {
+        transform.position += Vector3.right * speed * Time.deltaTime;
     }
 }
