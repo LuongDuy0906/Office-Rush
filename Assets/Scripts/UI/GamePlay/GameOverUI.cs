@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameOverUI : MonoBehaviour
 {
@@ -10,5 +11,10 @@ public class GameOverUI : MonoBehaviour
     {
         distanceText.text = distance.ToString();
         coinText.text = coin.ToString();
+    }
+
+    public void GoToMainMenu()
+    {
+        SceneManager.LoadScene(0);
     }
 }
