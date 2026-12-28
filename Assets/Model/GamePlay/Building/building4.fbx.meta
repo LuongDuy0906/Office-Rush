@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5c3360be4a72947428f0e0fa3db553de
+guid: d1989d3c535a07a428ab87aa2eb5da5c
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: tripo_material_1926e78b-eb42-4154-950f-f53f89124a88
-    second: {fileID: 2100000, guid: ee16531d947311f4d8ca9b43b6e9d30e, type: 2}
+      name: tripo_mat_40a9c090
+    second: {fileID: 2100000, guid: be717ceb4e17d954aa091b2772d33798, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
