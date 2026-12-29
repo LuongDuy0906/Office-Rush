@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ac273f914b302074c9b5783a5502def5
+guid: 4d1a1c4a3ec57a1478c567bbd9a1f1e4
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
@@ -7,28 +7,28 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material_tripo_part_0.001
-    second: {fileID: 2100000, guid: 93793fa617d077e47b5b38a0bad55d01, type: 2}
+      name: Material_tripo_part_1
+    second: {fileID: 2100000, guid: b50508362882b714280092a2a3c64f33, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material_tripo_part_1.001
-    second: {fileID: 2100000, guid: 369d9660b162ab74a9d71ff396ceb3f4, type: 2}
+      name: Material_tripo_part_2
+    second: {fileID: 2100000, guid: e07cf64e796ddb74cac505c61ecaeab1, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material_tripo_part_2.001
-    second: {fileID: 2100000, guid: e7dda6393053d1b4cab9e586d98f8aaf, type: 2}
+      name: Material_tripo_part_3
+    second: {fileID: 2100000, guid: 63c2f1585bdcc054b87dcedad1c291d4, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material_tripo_part_3.001
-    second: {fileID: 2100000, guid: 52e1aa19fec92bd41a4214c4cb691b28, type: 2}
+      name: Material_tripo_part_6
+    second: {fileID: 2100000, guid: ecc2e3105276e2d4fb69ba16d353a852, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material_tripo_part_6.001
-    second: {fileID: 2100000, guid: 50a684645b528564887739b368d6d32c, type: 2}
+      name: Material_tripo_part_8
+    second: {fileID: 2100000, guid: 47aa0a3b6faacb2449c982033df5c02a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
