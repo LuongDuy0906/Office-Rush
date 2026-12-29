@@ -1,30 +1,34 @@
-using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-100)]
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager Instance {private set; get;}
+    public static AudioManager Instance { get; private set; }
 
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioSource uiSource;
     [SerializeField] private AudioClip mainMenuBackgroundMusic;
     [SerializeField] private AudioClip gamePlayBackgroundMusic;
     [SerializeField] private AudioClip jumpSfx;
     [SerializeField] private AudioClip earnedCoinSfx;
     [SerializeField] private AudioClip moveSfx;
     [SerializeField] private AudioClip gameOverSfx;
+    [SerializeField] private AudioClip buttonSfx;
 
     void Awake()
     {
-        if(Instance != null && Instance != this)
+        if (Instance != null && Instance != this)
         {
+            gameObject.SetActive(false);
             Destroy(gameObject);
-        } else
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            return;
         }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        if (uiSource == null) uiSource = gameObject.AddComponent<AudioSource>();
     }
 
     void OnEnable()
@@ -37,12 +41,18 @@ public class AudioManager : MonoBehaviour
         SceneManager.sceneLoaded -= HandleSceneLoaded;
     }
 
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
     public void PlayBackgroundMusic(Scene scene)
     {
-        if(scene.buildIndex == 0)
+        if (scene.buildIndex == 0)
         {
             musicSource.clip = mainMenuBackgroundMusic;
-        } else
+        }
+        else
         {
             musicSource.clip = gamePlayBackgroundMusic;
         }
@@ -61,7 +71,11 @@ public class AudioManager : MonoBehaviour
     public void PlayMoveSfx() => PlaySfx(moveSfx, false);
     public void PlayGameOverSfx() => PlaySfx(gameOverSfx, false);
 
-    
+    public void PlayButtonSfx()
+    {
+        if (buttonSfx != null) uiSource.PlayOneShot(buttonSfx);
+    }
+
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         PlayBackgroundMusic(scene);

@@ -18,7 +18,7 @@ public class PlayerCollision : MonoBehaviour
         playerSwipe = GetComponent<PlayerSwipe>();
         body = GetComponent<Rigidbody>();
         gameManager = FindAnyObjectByType<GameManager>();
-        audioManager = FindAnyObjectByType<AudioManager>();
+        audioManager = AudioManager.Instance;
     }
 
     private void OnCollisionEnter(Collision collision)

@@ -34,7 +34,7 @@ public class PlayerSwipe : MonoBehaviour
 
         pressAction.started += OnPress;
         pressAction.canceled += OnRelease;
-        audioManager = FindAnyObjectByType<AudioManager>();
+        audioManager = AudioManager.Instance;
         gameManager = FindAnyObjectByType<GameManager>();
         initialRotation = visualPivot.transform.localRotation;
     }
