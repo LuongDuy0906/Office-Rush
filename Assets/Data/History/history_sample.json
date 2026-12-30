@@ -7,6 +7,7 @@
       "totalDayDistance": 1800.0,
       "runs": [
         {
+          "runId": "fasdfasfasf",
           "timePlay": "09:15:00",
           "coin": 20,
           "distance": 800.0,
@@ -23,6 +24,7 @@
           "totalItemUsed": 3
         },
         {
+          "runId": "fasdfasfasf",
           "timePlay": "09:20:00",
           "coin": 25,
           "distance": 1000.0,
