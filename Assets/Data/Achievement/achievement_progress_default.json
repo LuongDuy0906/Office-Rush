@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "statistics": {
+    "totalDistance": 0.0,
+    "totalCoins": 0,
+    "totalRuns": 0
+  },
+  "achievements": [
+    {
+      "id": "ea539ca312e74eb9bd4baa39e3f5c51f",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "4e57d42b97e4466eb2baf392d1ee3b02",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "461b6835460b409c955497c89ae95941",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "ae1e36a51e2e489d861548f1f230588d",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "6ccf3b8c1baf42ad9aff714cf979a6c0",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "4a70502dc991432996d85275bb2c26fe",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "f4ef4fa8eb1f40358fa7dbee94f87970",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "ec1cccfd14f54ea3bf06d063d2e3fc53",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "b9e63d67ff6941dc9f86e160a302c5ce",
+      "unlocked": false,
+      "rewardClaimed": false
+    },
+    {
+      "id": "f2f4573ae6bc4138b4c768d9f384f644",
+      "unlocked": false,
+      "rewardClaimed": false
+    }
+  ]
+}

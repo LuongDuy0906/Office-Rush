@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e0dc9dcc23d3342a3c7693fa86c2d8, type: 3}
+  m_Name: Lifetime_RunCountPerDay_5
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementData
+  id: 6ccf3b8c1baf42ad9aff714cf979a6c0
+  idOwnerAssetGuid: e833d263bdbc4fc688b6e669568fbd0a
+  title: "Một ngày năng động"
+  achievementType: 1
+  description: "Hoàn thành 5 lượt chơi trong cùng một ngày."
+  achievementStatType: 0
+  target: 5

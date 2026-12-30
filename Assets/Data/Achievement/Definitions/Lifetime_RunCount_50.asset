@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e0dc9dcc23d3342a3c7693fa86c2d8, type: 3}
+  m_Name: Lifetime_RunCount_50
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementData
+  id: ae1e36a51e2e489d861548f1f230588d
+  idOwnerAssetGuid: ffb3e33f0f844639b58f88af6edf347e
+  title: "Gương mặt thân quen"
+  achievementType: 1
+  description: "Hoàn thành tổng cộng 50 lượt chơi."
+  achievementStatType: 1
+  target: 50

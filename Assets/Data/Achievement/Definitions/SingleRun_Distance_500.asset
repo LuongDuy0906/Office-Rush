@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e0dc9dcc23d3342a3c7693fa86c2d8, type: 3}
+  m_Name: SingleRun_Distance_500
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementData
+  id: f2f4573ae6bc4138b4c768d9f384f644
+  idOwnerAssetGuid: 355ad1e782b2491a803a7b4f26440ed1
+  title: "Khởi động"
+  achievementType: 0
+  description: "Đi được ít nhất 500 m trong một lượt chơi."
+  achievementStatType: 2
+  target: 500

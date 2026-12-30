@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "days": [
+    {
+      "date": "2026-12-10",
+      "totalDayCoin": 45,
+      "totalDayDistance": 1800.0,
+      "runs": [
+        {
+          "timePlay": "09:15:00",
+          "coin": 20,
+          "distance": 800.0,
+          "itemUsed": [
+            {
+              "itemId": "magnet",
+              "quantity": 1
+            },
+            {
+              "itemId": "shield",
+              "quantity": 2
+            }
+          ],
+          "totalItemUsed": 3
+        },
+        {
+          "timePlay": "09:20:00",
+          "coin": 25,
+          "distance": 1000.0,
+          "itemUsed": [],
+          "totalItemUsed": 0
+        }
+      ]
+    }
+  ]
+}
