@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 
 public enum GameState
@@ -22,6 +23,8 @@ public class GameManager : MonoBehaviour
     public float InitialSpeed => initialSpeed;
     private float lastSpeedUpdated;
     private GameState currentGameState = GameState.Play;
+    private string runId;
+    private DateTime runStartedAt;
 
     public GameState CurrentGameState => currentGameState;
 
@@ -30,6 +33,8 @@ public class GameManager : MonoBehaviour
         Application.targetFrameRate = 60;
         initialSpeed = runWaySpeed;
         lastSpeedUpdated = runWaySpeed;
+        runId = Guid.NewGuid().ToString("N");
+        runStartedAt = DateTime.Now;
     }
 
     void OnEnable()
@@ -53,12 +58,14 @@ public class GameManager : MonoBehaviour
 
     public void UpdateCoin(int earned)
     {
+        if (currentGameState != GameState.Play) return;
         coinEarned += earned;
         CoinChanged?.Invoke(coinEarned);
     }
 
     public float GetDistance()
     {
+        if (currentGameState != GameState.Play) return 0f;
         float step = runWaySpeed * Time.deltaTime;
         distanceTraveled += step;
         DistanceChanged?.Invoke(distanceTraveled);
@@ -81,8 +88,22 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        if (currentGameState == GameState.GameOver) return;
         SetTimeScale(0);
         currentGameState = GameState.GameOver;
+        SaveRunHistory();
+    }
+
+    private void SaveRunHistory()
+    {
+        var result = new HistoryRun
+        {
+            runId = runId,
+            timePlay = runStartedAt.ToString("HH:mm:ss", CultureInfo.InvariantCulture),
+            coin = coinEarned,
+            distance = distanceTraveled
+        };
+        HistoryStorage.AddRun(result, DateTime.Now);
     }
 
     private void HandlePauseGameAndResumeGame()
