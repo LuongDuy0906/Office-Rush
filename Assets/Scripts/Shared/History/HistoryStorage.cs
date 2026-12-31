@@ -76,7 +76,7 @@ public static class HistoryStorage
         return day;
     }
 
-    private static HistoryData Load(string filePath)
+    public static HistoryData Load(string filePath)
     {
         if (!File.Exists(filePath)) return new HistoryData();
 
