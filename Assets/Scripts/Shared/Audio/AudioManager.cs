@@ -16,6 +16,13 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip gameOverSfx;
     [SerializeField] private AudioClip buttonSfx;
 
+    private float baseMusicVolume;
+    private float baseSfxVolume;
+    private float baseUiVolume;
+
+    public float MusicVolume { get; private set; } = 1f;
+    public float EffectsVolume { get; private set; } = 1f;
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -26,7 +33,23 @@ public class AudioManager : MonoBehaviour
         }
 
         Instance = this;
+        baseMusicVolume = musicSource.volume;
+        baseSfxVolume = sfxSource.volume;
+        baseUiVolume = uiSource.volume;
         DontDestroyOnLoad(gameObject);
+    }
+
+    public void SetMusicVolume(float value)
+    {
+        MusicVolume = Mathf.Clamp01(value);
+        musicSource.volume = baseMusicVolume * MusicVolume;
+    }
+
+    public void SetEffectsVolume(float value)
+    {
+        EffectsVolume = Mathf.Clamp01(value);
+        sfxSource.volume = baseSfxVolume * EffectsVolume;
+        uiSource.volume = baseUiVolume * EffectsVolume;
     }
 
     void OnEnable()
